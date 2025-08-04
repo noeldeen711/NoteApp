@@ -1,0 +1,21 @@
+<div class="container mt-4">
+  <h2 class="text-white">Update Note</h2>
+
+  <form [formGroup]="noteForm" (ngSubmit)="handleEditNote()">
+    <div class="mb-3">
+      <label class="text-secondary" for="title">Heading</label>
+      <input id="title" type="text" class="form-control" formControlName="title" />
+    </div>
+
+    <div class="mb-3">
+      <label class="text-secondary" for="content">Content</label>
+      <textarea id="content" class="form-control" rows="4" formControlName="content"></textarea>
+    </div>
+
+    <button class="btn btn-info text-light" type="submit" [disabled]="noteForm.invalid || isLoading">
+      {{ isLoading ? 'Updating' : 'Update' }}
+    </button>
+
+    <p class="text-danger mt-2" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </form>
+</div>

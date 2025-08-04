@@ -1,0 +1,21 @@
+<div class="container mt-4">
+  <h2 class="text-white">Craete Note</h2>
+
+  <form [formGroup]="noteForm" (ngSubmit)="handleAddNote()">
+    <div class="mb-3">
+      <label for="title" class="form-label text-light">Heading</label>
+      <input type="text" id="title" class="form-control" formControlName="title">
+    </div>
+
+    <div class="mb-3">
+      <label for="content" class="form-label text-light">Content</label>
+      <textarea id="content" rows="4" class="form-control" formControlName="content"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-info text-light" [disabled]="noteForm.invalid || isLoading">
+      {{ isLoading ? 'adding your note' : 'Add Note' }}
+    </button>
+
+    <p class="text-danger mt-2" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </form>
+</div>

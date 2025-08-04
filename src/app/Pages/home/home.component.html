@@ -1,0 +1,49 @@
+<div class="container">
+
+    <div class="text-center my-3">
+        <button
+            style=" font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; font-weight: bold; font-size: 70px;background-color: rgba(127, 255, 212, 0.112); border-radius: 5px; "
+            class="button mx-auto">Note App</button>
+    </div>
+
+
+    <div style="display: flex; justify-content: space-evenly; flex-wrap: wrap; gap: 10px; margin-top: 50px;">
+
+        @if (notes().length > 0) {
+        @for (note of notes(); track note._id) {
+
+        <div class="card col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+            <div class="main-content">
+                <div class="header">
+                    <span>Note App</span>
+                    <span>{{ note.createdAt }}</span>
+                </div>
+                <div class="categories my-3">
+                    <span>{{ note.title }}</span>
+                </div>
+                <p class="heading">{{ note.content }}</p>
+            </div>
+            <div class="d-flex">
+                <button [routerLink]="['/edit-note', note._id]" type="submit" class="btn mx-2 bg-warning text-white">
+                    <span>Update</span>
+                </button>
+                <button (click)="deleteNote(note._id)" type="submit" class="btn bg-danger text-white">
+                    <span>Delete</span>
+                </button>
+            </div>
+
+        </div>
+
+        }
+   
+
+    } @else {
+    <div class="text-center mt-4">
+        <p class="text-muted">no notes found</p>
+    </div>
+    }
+</div>
+
+<div class="text-center my-3">
+    <button routerLink="/add-note" class="button mx-auto">Add Note</button>
+</div>
